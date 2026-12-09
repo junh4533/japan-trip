@@ -252,5 +252,80 @@ else{TRAVELERS.forEach(function(n){try{var v=JSON.parse(localStorage.getItem('tr
 render();status();
 })();
 </script>
+<style>
+.cmt{margin-top:6px}
+.cmt-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.cmt-row{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.cmt-row b{font-weight:600}
+.cmt-row time{color:var(--mute);font-size:12px;margin-left:6px}
+.cmt-row button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:12px;float:right}
+.cmt-form{display:flex;flex-wrap:wrap;gap:6px}
+.cmt-form input{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.cmt-form .cmt-body{flex:1 1 200px;min-width:0}
+.cmt-form .cmt-name{width:110px}
+</style>
+<script>
+/* Comments: one thread per item, stored in the Supabase "comments" table. */
+(function(){
+if(!(SUPABASE_URL&&SUPABASE_ANON_KEY))return;
+var H={apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'};
+var byItem={},open={};
+function myName(){try{return localStorage.getItem('trip-me')||localStorage.getItem('trip-commenter')||''}catch(e){return ''}}
+var items=[].slice.call(document.querySelectorAll('.it[data-id]'));
+items.forEach(function(el){
+  var id=el.dataset.id,box=document.createElement('div');box.className='cmt';
+  var tog=document.createElement('button');tog.className='star';tog.type='button';
+  var panel=document.createElement('div');panel.hidden=true;
+  var list=document.createElement('div');list.className='cmt-list';
+  var form=document.createElement('form');form.className='cmt-form';
+  var name=document.createElement('input');name.className='cmt-name';name.placeholder='Your name';name.maxLength=40;
+  var body=document.createElement('input');body.className='cmt-body';body.placeholder='Add a comment';body.maxLength=1000;
+  var send=document.createElement('button');send.className='star';send.textContent='Post';
+  form.appendChild(name);form.appendChild(body);form.appendChild(send);
+  panel.appendChild(list);panel.appendChild(form);box.appendChild(tog);box.appendChild(panel);
+  el.appendChild(box);
+  tog.addEventListener('click',function(){open[id]=!open[id];panel.hidden=!open[id];if(open[id]){name.value=name.value||myName();name.hidden=!!localStorage.getItem('trip-me');body.focus()}draw(id)});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var a=(name.value||myName()).trim(),b=body.value.trim();
+    if(!a){name.hidden=false;name.focus();return}if(!b)return;
+    try{if(!localStorage.getItem('trip-me'))localStorage.setItem('trip-commenter',a)}catch(e){}
+    send.disabled=true;
+    fetch(SUPABASE_URL+'/rest/v1/comments',{method:'POST',headers:Object.assign({Prefer:'return=representation'},H),body:JSON.stringify({item_id:id,author:a,body:b})})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(rows){(byItem[id]=byItem[id]||[]).push(rows[0]);body.value='';draw(id)})
+    .catch(function(err){alert('Could not post comment ('+err.message+')')})
+    .then(function(){send.disabled=false});
+  });
+  el._cmt={tog:tog,list:list};
+});
+function draw(id){
+  var el=document.querySelector('.it[data-id="'+id+'"]');if(!el||!el._cmt)return;
+  var cs=byItem[id]||[],c=el._cmt;
+  c.tog.textContent=(open[id]?'▾ ':'')+'💬 '+(cs.length?cs.length+' comment'+(cs.length>1?'s':''):'Comment');
+  if(!open[id])return;
+  c.list.textContent='';
+  cs.forEach(function(x){
+    var row=document.createElement('div');row.className='cmt-row';
+    var who=document.createElement('b');who.textContent=x.author;row.appendChild(who);
+    var t=document.createElement('time');t.textContent=new Date(x.created_at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});row.appendChild(t);
+    if(x.author===myName()){var d=document.createElement('button');d.type='button';d.textContent='delete';d.title='Delete comment';
+      d.addEventListener('click',function(){if(!confirm('Delete this comment?'))return;
+        fetch(SUPABASE_URL+'/rest/v1/comments?id=eq.'+x.id,{method:'DELETE',headers:H}).then(function(r){if(!r.ok)throw new Error(r.status);
+          byItem[id]=(byItem[id]||[]).filter(function(y){return y.id!==x.id});draw(id)}).catch(function(err){alert('Could not delete ('+err.message+')')})});
+      row.appendChild(d)}
+    var p=document.createElement('div');p.textContent=x.body;row.appendChild(p);
+    c.list.appendChild(row);
+  });
+}
+function pull(){
+  fetch(SUPABASE_URL+'/rest/v1/comments?select=id,item_id,author,body,created_at&order=created_at',{headers:H})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(function(rows){byItem={};rows.forEach(function(x){(byItem[x.item_id]=byItem[x.item_id]||[]).push(x)});items.forEach(function(el){draw(el.dataset.id)})})
+  .catch(function(){items.forEach(function(el){draw(el.dataset.id)})});
+}
+pull();setInterval(pull,8000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)pull()});
+})();
+</script>
 </body>
 </html>
