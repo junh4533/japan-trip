@@ -1,0 +1,128 @@
+{
+ "artifact": "Japan Trip Itinerary",
+ "exported": "2026-12-09",
+ "voter_id": "u_xxRh0ZJ3r4UnNDpuEvIWZQ",
+ "stars": [
+  {
+   "id": "hirafuzaka-chalet-ivy-2f",
+   "name": "Hirafuzaka (Chalet Ivy, 2F)",
+   "city": "Niseko",
+   "section": "Food"
+  },
+  {
+   "id": "hirafu-food-trucks-near-the-hirafu-bus-s",
+   "name": "Hirafu food trucks (near the Hirafu bus stop)",
+   "city": "Niseko",
+   "section": "Food"
+  },
+  {
+   "id": "an-dining-ki-niseko-1f",
+   "name": "An Dining (Ki Niseko, 1F)",
+   "city": "Niseko",
+   "section": "Food"
+  },
+  {
+   "id": "walk-in-ramen-asahikawa-ramen-tozanken-a",
+   "name": "Walk-in ramen: Asahikawa Ramen Tozanken · Afuri (Setsu Niseko)",
+   "city": "Niseko",
+   "section": "Food"
+  },
+  {
+   "id": "ebisutei",
+   "name": "Ebisutei",
+   "city": "Niseko",
+   "section": "Food"
+  },
+  {
+   "id": "bang-bang",
+   "name": "Bang Bang",
+   "city": "Niseko",
+   "section": "Food"
+  },
+  {
+   "id": "uni-senmonten-seiichiya-yoichiya-otaru-c",
+   "name": "Uni Senmonten Seiichiya (Yoichiya), Otaru Canal",
+   "city": "Otaru",
+   "section": "Food"
+  },
+  {
+   "id": "takinami-shokudo-sankaku-market",
+   "name": "Takinami Shokudo (Sankaku Market)",
+   "city": "Otaru",
+   "section": "Food"
+  },
+  {
+   "id": "letao-honten-otaru",
+   "name": "LeTAO Honten (Otaru)",
+   "city": "Otaru",
+   "section": "Food"
+  },
+  {
+   "id": "kaiseki-splurge-hanakoji-sawada",
+   "name": "Kaiseki splurge: Hanakoji Sawada",
+   "city": "Sapporo",
+   "section": "Food"
+  },
+  {
+   "id": "montbell-sapporo-akarenga-terrace-b1",
+   "name": "Montbell, Sapporo Akarenga Terrace (B1)",
+   "city": "Sapporo",
+   "section": "Shopping"
+  },
+  {
+   "id": "eel-kyoto-gion-unagi-yondaime-kikukawa",
+   "name": "Eel: Kyoto Gion Unagi Yondaime Kikukawa",
+   "city": "Kyoto",
+   "section": "Food"
+  },
+  {
+   "id": "kaiseki-value-kappo-hassun",
+   "name": "Kaiseki value: Kappo Hassun",
+   "city": "Kyoto",
+   "section": "Food"
+  },
+  {
+   "id": "kaiseki-lunch-roan-kikunoi",
+   "name": "Kaiseki lunch: Roan Kikunoi",
+   "city": "Kyoto",
+   "section": "Food"
+  },
+  {
+   "id": "sushi-at-dawn-endo-sushi-central-market",
+   "name": "Sushi at dawn: Endo Sushi (Central Market)",
+   "city": "Osaka",
+   "section": "Food"
+  },
+  {
+   "id": "racket-world-umeda-osaka-ekimae-dai-1-bl",
+   "name": "Racket World Umeda (Osaka Ekimae Dai-1 Bldg 1F) · Used Racket World Namba",
+   "city": "Osaka",
+   "section": "Shopping"
+  },
+  {
+   "id": "yu-garden-lantern-festival-likely-on",
+   "name": "Yu Garden Lantern Festival (likely on)",
+   "city": "Shanghai",
+   "section": "Activities"
+  },
+  {
+   "id": "wukang-road-anfu-road-walk",
+   "name": "Wukang Road + Anfu Road walk",
+   "city": "Shanghai",
+   "section": "Activities"
+  },
+  {
+   "id": "era-acrobatics-show",
+   "name": "ERA acrobatics show",
+   "city": "Shanghai",
+   "section": "Activities"
+  },
+  {
+   "id": "zhujiajiao-water-town",
+   "name": "Zhujiajiao water town",
+   "city": "Shanghai",
+   "section": "Activities"
+  }
+ ],
+ "passes": []
+}

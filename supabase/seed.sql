@@ -1,0 +1,4 @@
+-- Votes imported from japan-trip-votes.json (exported 2026-12-09), seeded as Jun.
+insert into public.votes (traveler, stars, passes)
+values ('Jun', array['hirafuzaka-chalet-ivy-2f','hirafu-food-trucks-near-the-hirafu-bus-s','an-dining-ki-niseko-1f','walk-in-ramen-asahikawa-ramen-tozanken-a','ebisutei','bang-bang','uni-senmonten-seiichiya-yoichiya-otaru-c','takinami-shokudo-sankaku-market','letao-honten-otaru','kaiseki-splurge-hanakoji-sawada','montbell-sapporo-akarenga-terrace-b1','eel-kyoto-gion-unagi-yondaime-kikukawa','kaiseki-value-kappo-hassun','kaiseki-lunch-roan-kikunoi','sushi-at-dawn-endo-sushi-central-market','racket-world-umeda-osaka-ekimae-dai-1-bl','yu-garden-lantern-festival-likely-on','wukang-road-anfu-road-walk','era-acrobatics-show','zhujiajiao-water-town']::text[], array[]::text[])
+on conflict (traveler) do update set stars = excluded.stars, passes = excluded.passes, updated_at = now();
